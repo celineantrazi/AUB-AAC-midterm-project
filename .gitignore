@@ -1,0 +1,12 @@
+.venv/
+venv/
+backend/venv/
+
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+
+.env
+**/.env
+
+backend/original_test_tasks_backup.txtbackend/original_test_tasks_backup.txt
