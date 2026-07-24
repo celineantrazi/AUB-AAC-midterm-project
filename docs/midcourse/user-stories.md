@@ -10,7 +10,8 @@ ps: I tried fixing the format in a way that's understandable, but it didn't work
 | DD-04 | As a **team member**, I want overdue tasks to automatically become High priority so that late work gets immediate attention. | 1. When a task becomes overdue, its priority is automatically set to High.<br>2. If a task is created with a past due date and status is not Done, it is saved with High priority.<br>3. If a task’s due date is updated to a past date and status is not Done, its priority becomes High. | **AI assumption to check:** The automatic High priority change should overwrite any existing Low or Medium priority for overdue tasks. |
 | DD-05 | As a **team member**, I want to filter tasks by overdue status so that I can quickly find late tasks.                        | 1. The task list can be filtered to show only overdue tasks.<br>2. The overdue filter only includes tasks with due dates before today and status not Done.<br>3. If no overdue tasks exist, a clear empty-state message is shown.                                                          | This can be supported with an optional `overdue=true` query parameter on `GET /tasks`.                                                 |
 
-AI assumption I corrected:
+
+**AI assumption I corrected:**
 AI assumed that a task can be generated with or without a due date, and a task with an overdue date stays in its initially assigned priority.
 I corrected these assumptions by telling AI that a task must be created with a valid due date, and that a task with an overdue date gets automatically set to high priority.
 
@@ -25,6 +26,7 @@ I corrected these assumptions by telling AI that a task must be created with a v
 | SF-04 | As a **team member**, I want the overdue filter to work with search and other filters so that I can find late tasks more easily.                      | 1. The user can apply the overdue filter together with search, status, and priority filters.<br>2. Only overdue tasks matching the active search and filter values are displayed.<br>3. If no tasks match the combined filters, a clear empty-state message is shown. | This depends on the due dates feature being implemented.                                                                                    |
 | SF-05 | As a **team member**, I want a compact search and filter bar above the task board so that I can search without losing visibility of the task columns. | 1. The search and filter controls appear above the task board or task list.<br>2. Task columns remain visible after search or filters are applied.<br>3. Empty columns show an empty-state message instead of disappearing unexpectedly.                              | No real-time updates are required. Search can run after typing, pressing Enter, or clicking an Apply button.                                |
 
-AI assumption I corrected:
+
+**AI assumption I corrected:**
 AI assumed that the search option should match title and description only without assignee, and that assignee must be filtered rather than searched.
 I corrected these assumptions by telling AI that search should match assignee too, and that I dont want to filter tasks by assignee; search by assignee is enough.  

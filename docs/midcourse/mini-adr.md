@@ -1,13 +1,27 @@
-How I implemented the 2 features:
-The first feature was due dates and overdue filtering. I added a required due_date field to each task. The backend now rejects tasks with a missing or invalid due date using Pydantic validation. I also added backend logic to calculate whether a task is overdue using this rule: a task is overdue when its due date is before today and its status is not Done. Overdue tasks return an is_overdue value, and if a task is overdue, its priority is automatically changed to High. I also added support for filtering overdue tasks using overdue=true.
-The second feature was search and combined filters. I extended the task list endpoint so it can filter by search text, status, priority, and overdue state. Search checks the task title, description, and assignee. I made search case-insensitive because that is simpler and more user-friendly. The filters work together using AND logic, so the backend only returns tasks that match all active filters.
+**Feature 1: Due Dates and Overdue Tasks**
 
-The alternatives AI suggested:
-AI suggested using SQLite as a more realistic storage option, but I rejected it for now because it would add database setup, sessions, table models, and more complex test configuration. I kept local JSON storage because it better fits the learning-project constraints and my existing architecture.
+**Decision:**
+I added a required due_date field to tasks and implemented overdue logic in the backend. A task is considered overdue when its due date is before the current date and its status is not Done. Overdue tasks automatically receive High priority, while completed tasks are not marked overdue even if their due date has passed.
+The backend remains the source of truth for this business logic and returns an is_overdue value to the frontend. The frontend displays the due date and an overdue badge based on the backend response.
 
-What I rejected:
-I also rejected several feature ideas as too complex or out of scope for this module. I didn't make due dates optional because in my opinion every task must have a due date. I didn't store is_overdue permanently in the JSON file because overdue status depends on today’s date and should be calculated by the backend. I didn't handle overdue logic only in the frontend because the backend should return consistent results for the API and tests. I didn't add sorting, assignee-specific filters, real-time search updates, user accounts, notifications, reminders, archive/undo delete, recurring tasks, or a background scheduler. These could be useful later, but they would distract from the two required features.
-I also kept the status rules simple. I didn't allow Done tasks to be marked as overdue, and I didn't allow completed tasks to move backward to earlier statuses. This keeps the business rules clear and matches the project requirements.
+**Alternatives AI Suggested:**
+AI suggested alternatives such as calculating overdue status entirely in the frontend or introducing scheduled/background processing to update overdue tasks automatically.
+
+**What I rejected:**
+I rejected these approaches because frontend-only calculation could duplicate business rules and create inconsistencies between the API and UI. Background jobs or scheduled processing would also add unnecessary complexity for a small in-memory application. Computing the overdue state through the existing backend logic was simpler and more appropriate for the project scope.
+
+
+**Feature 2: Search and Combined Filters**
+
+**Decision:**
+I extended GET /tasks to support search, status, priority, and overdue query parameters. Search is case-insensitive and supports partial matching across title, description, and assignee. Searchable fields use OR logic, while different filter categories combine using AND logic.
+The frontend sends active filters to the backend and refreshes the Kanban board using a shared task-fetching flow. The backend remains the source of truth instead of performing separate local filtering in JavaScript.
+
+**Alternatives AI Suggested:**
+AI suggested possible alternatives such as implementing filtering entirely in the frontend, introducing a dedicated search service, or using a database/search engine for more advanced querying.
+
+**What I rejected:**
+I rejected these alternatives as too complex or unnecessary for the current project. Client-side filtering could cause the frontend and backend to behave differently, while a separate search service or database-based search would be excessive for a lightweight in-memory Task Tracker.
 
 ==========================================================================================================================================
 
