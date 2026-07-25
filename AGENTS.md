@@ -1,39 +1,109 @@
-# Repository Guidelines
+# Module 4 Task Tracker Guidelines
 
-## Project Structure & Module Organization
+## 1. Tech Stack
 
-This repository contains a small full-stack task tracker:
+- Python 3.11
+- FastAPI
+- Pydantic v2
+- Uvicorn
+- pytest
+- httpx
+- Vanilla HTML, CSS, and JavaScript frontend in `frontend/index.html`
 
-- `backend/app/` holds the FastAPI application. API routes are registered in `main.py`, validation models live in `models.py`, task persistence is in `storage.py`, and workflow rules are in `business_rules.py`.
-- `backend/tests/` contains the pytest suite and shared fixtures.
-- `backend/data/` is reserved for local application data; do not commit generated or sensitive data.
-- `frontend/index.html` contains the browser UI, styling, and JavaScript in one file. `frontend/body.json` is a supporting frontend artifact.
-- `docs/midcourse/` records user stories, architecture decisions, verification, reflection, and prompt history.
+FastAPI, Uvicorn, and Pydantic are pinned in
+`backend/requirements.txt`. The course test suite uses pytest and httpx through
+FastAPI's `TestClient`, but pytest and httpx are not currently listed in
+`requirements.txt`; do not invent package versions for them.
 
-## Build, Test, and Development Commands
+## 2. Run Command
 
-Run backend commands from `backend/`:
+Run the API from the `backend/` directory using the exact course command:
 
 ```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
-python -m pytest
 ```
 
-The first three commands create the environment and install runtime dependencies. Uvicorn serves the API and Swagger UI at `http://127.0.0.1:8000/docs`. Pytest runs all backend tests. If test packages are absent, install `pytest` and `httpx` in the virtual environment.
+The API is available at `http://127.0.0.1:8000`, with Swagger UI at
+`http://127.0.0.1:8000/docs`.
 
-Serve the static frontend separately from `frontend/`, for example with `python -m http.server 5500`, then open `http://127.0.0.1:5500`.
+## 3. Test Command
 
-## Coding Style & Naming Conventions
+Run tests from the `backend/` directory using the exact course command:
 
-Use four-space indentation and PEP 8 conventions for Python. Add type hints to public functions and prefer small, single-purpose modules. Name Python functions and files with `snake_case`, classes and Pydantic models with `PascalCase`, and constants with `UPPER_SNAKE_CASE`. In frontend JavaScript, follow the existing `camelCase` style. No formatter or linter is currently configured; keep edits consistent with surrounding code.
+```powershell
+pytest -v
+```
 
-## Testing Guidelines
+## 4. Architecture Summary
 
-Use pytest and FastAPI's `TestClient`. Name files `test_*.py` and tests `test_<behavior>`. Reuse fixtures from `tests/conftest.py`; storage is reset automatically around each test. Cover successful requests, validation failures, missing resources, filtering, and status-transition rules. Run the full suite before submitting changes.
+- `backend/app/main.py` creates the FastAPI application, configures CORS,
+  registers the health router, and defines the task CRUD and filtering
+  endpoints.
+- `backend/app/models.py` defines the Pydantic request and response models,
+  task status and priority enums, and field validation.
+- `backend/app/storage.py` provides in-memory task storage, CRUD operations,
+  search, and filtering. Tasks are not persisted to JSON or a database and are
+  lost when the backend process restarts or reloads.
+- `backend/app/business_rules.py` contains overdue calculation, automatic
+  overdue priority, and task status-transition rules.
+- `backend/app/api/routes/health.py` contains the health-check route.
+- `backend/tests/test_tasks.py` contains API and business-behavior tests.
+- `backend/tests/conftest.py` contains shared pytest fixtures and resets
+  in-memory storage around tests.
+- `frontend/index.html` contains the frontend markup, styling, and vanilla
+  JavaScript behavior in one file.
+- `frontend/body.json` is a supporting frontend artifact.
+- `docs/midcourse/` contains course documentation such as user stories,
+  architecture decisions, verification notes, reflection, and prompt history.
 
-## Commit & Pull Request Guidelines
+## 5. Business Rules
 
-Recent commits use short, imperative summaries such as `Complete mid-course Task Tracker project` and `Ignore temporary test backup`. Keep each commit focused. Pull requests should explain the change, list verification commands, link relevant issues or user stories, and include screenshots for visible frontend changes. Call out API contract or business-rule changes explicitly.
+The implemented task status values are:
+
+- `ToDo`
+- `InProgress`
+- `Done`
+
+The only allowed status transitions are:
+
+- `ToDo` → `InProgress`
+- `InProgress` → `Done`
+- `Done` → `InProgress`
+
+Every other transition is rejected with HTTP 422, including `ToDo` → `Done`,
+`Done` → `ToDo`, and same-status updates submitted through the `status` field.
+
+A task is overdue when its due date is before the current date and its status
+is not `Done`. An overdue task is assigned `High` priority by the backend.
+
+## 6. UI States and CORS
+
+The frontend implements these board states:
+
+- `loading`: displays a task-loading message.
+- `empty`: displays `No tasks yet.` or `No overdue tasks.`.
+- `ready`: displays the populated Kanban board.
+- `error`: displays an error message and can provide a retry action.
+
+The frontend also displays field-level and form-level save errors and restores
+the previous task state when a drag-and-drop status update fails.
+
+The backend uses FastAPI's `CORSMiddleware`. Allowed origins are:
+
+- `http://localhost:5500`
+- `http://127.0.0.1:5500`
+- `http://localhost:5173`
+- `null`, supporting the frontend when opened directly as a local file
+
+All HTTP methods and headers are allowed, and credentials are disabled.
+
+## 7. Do-Not Rules
+
+- Do not add authentication or user-account features without asking first.
+- Do not replace in-memory storage with JSON persistence, a database, or
+  another persistence layer without asking first.
+- Do not add deployment, hosting, Docker, or cloud setup without asking first.
+- Do not make major UI, layout, framework, or design changes without asking
+  first.
+- Do not change task status values or transition rules unless the requested
+  work explicitly requires it.
