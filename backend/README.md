@@ -2,16 +2,11 @@
 
 A learning-project REST API built with **Python**, **FastAPI**, and **Pydantic**.
 
-This is Module 1 of the Task Tracker project. The current skeleton includes a
-runnable FastAPI app with a health check endpoint, plus the layered folder
-structure needed for two planned features described in ADR-001:
+This is Module 1 of the Task Tracker project. The API includes task CRUD,
+due-date and overdue rules, search, and combined filters:
 
 1. **Due dates + overdue filter**
 2. **Search + combined filters**
-
-These features are architecturally scoped (folder structure and reserved
-modules exist) but **not yet implemented** — no task CRUD endpoints, business
-rules, or storage logic have been written yet.
 
 ## Project Structure
 backend/
@@ -22,28 +17,43 @@ backend/
 │ ├── services/ # Task use-case logic (reserved)
 │ ├── repository/ # Task CRUD / data access (reserved)
 │ ├── business_rules.py # Due date, overdue, priority rules (reserved)
-│ └── storage.py # JSON file load/save logic (reserved)
-├── data/ # Local JSON data file will live here
+│ └── storage.py # In-memory task storage and CRUD operations
+├── data/ # Reserved for possible future persistent storage
 ├── tests/ # Test suite
 ├── requirements.txt
 ├── .env.example
 └── .gitignore
 
-## Scope of This Skeleton
+## Current Scope
 
 Included:
-- FastAPI application instance
-- A single `GET /health` endpoint
-- Reserved, empty modules matching the ADR-001 architecture
+- FastAPI application and `GET /health` endpoint
+- Task create, read, update, and delete endpoints
+- Required due dates and overdue-task rules
+- Search and combined task filters
+- In-memory task storage
 
-Not included yet (by design, for this stage):
-- Task CRUD endpoints
-- Due date / overdue logic
-- Search / filter logic
+Not included:
+- Persistent JSON or database storage
 - Authentication or user accounts
-- Database implementation
 - Docker or cloud deployment
 - Notifications or real-time updates
+
+## Task Storage
+
+Tasks are intentionally stored in memory in a Python dictionary while the API
+process is running. They are not written to a JSON file or database.
+
+This means:
+
+- Tasks remain available across browser refreshes as long as the same backend
+  process continues running.
+- All tasks are lost when the backend stops, restarts, or reloads.
+- Running Uvicorn with `--reload` can clear tasks whenever a source-file change
+  causes the application process to reload.
+
+This behavior is suitable for the current learning-project scope. Persistent
+storage can be added later without changing the API contract.
 
 ## Setup
 
