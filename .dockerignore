@@ -1,0 +1,40 @@
+# Secrets and local configuration
+.env
+**/.env
+
+# Version control
+.git
+.git/**
+
+# Python environments and caches
+venv
+**/venv
+.venv
+**/.venv
+__pycache__
+**/__pycache__
+.pytest_cache
+**/.pytest_cache
+*.py[cod]
+
+# JavaScript dependencies
+node_modules
+**/node_modules
+
+# Build and test artifacts
+build
+**/build
+dist
+**/dist
+*.egg-info
+**/*.egg-info
+.coverage
+htmlcov
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+*.swp
+*~
