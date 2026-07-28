@@ -8,6 +8,20 @@ due-date and overdue rules, search, and combined filters:
 1. **Due dates + overdue filter**
 2. **Search + combined filters**
 
+## Code Documentation
+
+Public functions and API route handlers in `app/` use Google-style docstrings.
+Each docstring documents:
+
+- The function's purpose
+- Every parameter under `Args`
+- The return type and response shape under `Returns`
+- Actual exceptions or HTTP status codes under `Raises`
+- A request example under `Example` for API route handlers
+
+Private helper functions whose names begin with an underscore are intentionally
+excluded from this requirement.
+
 ## Project Structure
 backend/
 ├── app/

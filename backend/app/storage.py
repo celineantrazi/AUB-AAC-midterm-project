@@ -25,6 +25,18 @@ def _serialize_task(task: TaskResponse) -> TaskResponse:
 
 
 def add_task(payload: TaskCreate) -> TaskResponse:
+    """Create and store a task.
+
+    Args:
+        payload: Validated values for the new task.
+
+    Returns:
+        TaskResponse: The stored task, including its generated UUID,
+        timestamps, effective priority, and overdue flag.
+
+    Raises:
+        None.
+    """
     now = datetime.now(timezone.utc)
     task_id = str(uuid4())
     priority = apply_overdue_priority(payload)
@@ -50,6 +62,22 @@ def get_all_tasks(
     priority: Optional[TaskPriority] = None,
     overdue: Optional[bool] = None,
 ) -> list[TaskResponse]:
+    """Retrieve tasks matching the supplied filters.
+
+    Args:
+        search: Case-insensitive text matched against task titles,
+            descriptions, and assignees.
+        status: Status that returned tasks must have.
+        priority: Effective priority that returned tasks must have.
+        overdue: Overdue state that returned tasks must have.
+
+    Returns:
+        list[TaskResponse]: A list of serialized matching tasks in storage
+        iteration order; the list is empty when no tasks match.
+
+    Raises:
+        None.
+    """
     tasks = [_serialize_task(task) for task in _tasks.values()]
     normalized_search = search.strip().lower() if search is not None else ""
     if normalized_search:
@@ -71,6 +99,18 @@ def get_all_tasks(
 
 
 def get_task_by_id(task_id: str) -> Optional[TaskResponse]:
+    """Retrieve a task by its identifier.
+
+    Args:
+        task_id: UUID string assigned to the task.
+
+    Returns:
+        Optional[TaskResponse]: The serialized task when found; otherwise
+        None.
+
+    Raises:
+        None.
+    """
     task = _tasks.get(task_id)
     if task is None:
         return None
@@ -78,6 +118,19 @@ def get_task_by_id(task_id: str) -> Optional[TaskResponse]:
 
 
 def update_task(task_id: str, payload: TaskUpdate) -> Optional[TaskResponse]:
+    """Apply supplied updates to a stored task.
+
+    Args:
+        task_id: UUID string assigned to the task.
+        payload: Validated fields to update.
+
+    Returns:
+        Optional[TaskResponse]: The serialized updated task when found;
+        otherwise None. An empty update returns the existing serialized task.
+
+    Raises:
+        None.
+    """
     task = _tasks.get(task_id)
     if task is None:
         return None
@@ -95,6 +148,18 @@ def update_task(task_id: str, payload: TaskUpdate) -> Optional[TaskResponse]:
 
 
 def delete_task(task_id: str) -> bool:
+    """Delete a stored task.
+
+    Args:
+        task_id: UUID string assigned to the task.
+
+    Returns:
+        bool: True when a task was deleted; False when the identifier was
+        not found.
+
+    Raises:
+        None.
+    """
     if task_id in _tasks:
         del _tasks[task_id]
         return True

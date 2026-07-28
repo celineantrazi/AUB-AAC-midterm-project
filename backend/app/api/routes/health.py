@@ -7,11 +7,22 @@ router = APIRouter()
 
 @router.get("/health")
 def health_check():
-    """
-    Basic liveness check.
+    """Report whether the API process is responding.
 
-    Returns HTTP 200 with a status flag and a UTC timestamp so it's easy
-    to confirm the API process is up and responding.
+    Args:
+        None.
+
+    Returns:
+        dict[str, str]: JSON object with a ``status`` value of ``"ok"`` and
+        a ``timestamp`` containing the current timezone-aware UTC time in
+        ISO 8601 format.
+
+    Raises:
+        None.
+
+    Example:
+        ``GET /health`` returns
+        ``{"status": "ok", "timestamp": "2026-07-26T10:30:00+00:00"}``.
     """
     return {
         "status": "ok",
