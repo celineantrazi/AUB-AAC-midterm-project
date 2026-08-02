@@ -37,3 +37,7 @@ Use pytest and FastAPI's `TestClient`. Name files `test_*.py` and tests `test_<b
 ## Commit & Pull Request Guidelines
 
 Recent commits use short, imperative summaries such as `Complete mid-course Task Tracker project` and `Ignore temporary test backup`. Keep each commit focused. Pull requests should explain the change, list verification commands, link relevant issues or user stories, and include screenshots for visible frontend changes. Call out API contract or business-rule changes explicitly.
+
+## Read-First Guardrails
+
+Before changing code, read `README.md`, the relevant files under `docs/`, the existing tests, and the surrounding implementation. Preserve the existing Task Tracker behavior and do not add new product features during final-project work. Changes to `backend/app/` or `frontend/` must be limited to a confirmed small bug, security issue, or documentation-supported correction. Do not remove, replace, skip, or weaken existing tests, and always inspect the diff and run the full test suite before committing.
