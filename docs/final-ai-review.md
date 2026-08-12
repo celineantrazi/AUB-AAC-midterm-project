@@ -92,10 +92,10 @@ I will verify infrastructure work with real commands and runtime evidence, inclu
 
 I am comfortable submitting this repository as my own work because I understand the application structure, API behavior, tests, CI workflow, and Docker configuration. AI helped me plan, implement, review, and document parts of the project, but I inspected its changes and corrected output that did not preserve the required behavior. I personally ran the tests, checked the frontend and API behavior, built the Docker image, and reviewed the runtime evidence. The final decisions about what to accept, reject, or correct were mine.
 
-# Personal AI Usage Rules
+## Three AI usage rules
 
-| Rule category | Draft rule | Evidence from my notes | What is still vague? | Revised rule |
-|---|---|---|---|---|
-| What I will never paste | I will never paste sensitive or unauthorized material into an AI tool. | The worksheet identifies live tokens, API keys, database credentials, production configuration, real user information, and unauthorized employer code as High risk. It also calls for sanitizing private repositories, schemas, logs, and package manifests. | "Sensitive material" does not identify exactly what must be blocked or sanitized. | I will never paste live tokens, API keys, database credentials, production configuration, real users' names, emails or task content, or employer-private code without confirmed authorization. For private project material, I will share only the smallest relevant excerpt after replacing secrets and identifying information with placeholders or synthetic data. |
-| What I will always verify before accepting | Missing - add course evidence | The worksheet discusses what information was shared, but it does not document how AI-generated output was checked before acceptance. | What must be checked, how it must be checked, and what counts as successful verification are all missing. | Missing - add course evidence |
-| How I will record AI contributions | Missing - add course evidence | The worksheet does not contain notes about documenting prompts, generated code, edits, commits, or other AI contributions. | Where contributions should be recorded and what details each record must contain are missing. | Missing - add course evidence |
+1. **Never paste:** I will never paste `.env` values, passwords, access tokens, API keys, database credentials, real customer/user data, or private employer code into an AI tool without authorization.
+
+2. **Always verify:** Before accepting AI-generated work, I will inspect the diff, understand the change, run the relevant tests, and manually verify important behavior. For infrastructure work, I will also verify CI, Docker, and runtime output.
+
+3. **Record AI contributions by:** I will record meaningful AI-assisted work in the relevant evidence or project documentation, including what the AI helped with, what I checked myself, and what I corrected or rejected.

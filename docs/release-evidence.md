@@ -1,3 +1,15 @@
+# Release Evidence
+
+## Baseline
+
+- Branch: `final-project`
+- Date: 2026-08-12
+- Backend run command: `python -m uvicorn app.main:app --reload --port 8000`
+- Health result: `GET /health` returned HTTP 200.
+- Frontend check: Opened with `python -m http.server 5500 --bind 127.0.0.1`. The Kanban board and create/edit task flow remained visible and working.
+- Test command: `.\venv\Scripts\python.exe -m pytest -v`
+- Test result: `50 passed`.
+
 **Health Check**
 curl.exe -i http://127.0.0.1:8000/health
 HTTP/1.1 200 OK
@@ -96,7 +108,7 @@ https://github.com/celineantrazi/AUB-AAC-midterm-project/actions/runs/3038295596
 - Branch: `final-project`
 - Result: Successful
 - Test result: 50 tests passed
-- Latest run link: [paste the copied GitHub Actions run URL here]
+- Latest run link: https://github.com/celineantrazi/AUB-AAC-midterm-project/actions/runs/30762335213
 - Shortcut check:
   - No `continue-on-error`
   - No `|| true`
@@ -108,11 +120,23 @@ https://github.com/celineantrazi/AUB-AAC-midterm-project/actions/runs/3038295596
 
 ## Docker evidence
 
-- Image: `task-tracker:dev`
+- Build command: `docker build -t task-tracker:dev .`
+- Build result: Successful.
+- Run command: `docker run --rm -d -p 8000:8000 --name tt-dev task-tracker:dev`
 - Container: `tt-dev`
 - Port mapping: `8000:8000`
-- Runtime status: Running
-- Health check: `GET /health` returned HTTP 200
-- Tasks endpoint: `GET /tasks` returned HTTP 200
+- Health command: `curl.exe -i http://127.0.0.1:8000/health`
+- Health result: HTTP 200.
+- Non-root command: `docker exec tt-dev whoami`
+- Non-root result: `app`.
 - Runtime command: `uvicorn app.main:app --host 0.0.0.0 --port 8000`
-- Non-root check: `docker exec tt-dev whoami` returned `app`
+- No-baked-secrets check: `.dockerignore` excludes `.env`, Git metadata, virtual environments, caches, and local editor files.
+
+## Documentation claim-vs-reality log
+
+| Claim checked | Evidence used | Result | Change made, if any |
+|---|---|---|---|
+| The backend starts with `python -m uvicorn app.main:app --reload --port 8000`. | Ran the command locally and requested `/health`. | Verified: `/health` returned HTTP 200. | None. |
+| The full test suite runs with `python -m pytest -v`. | Local pytest output and GitHub Actions. | Verified: 50 tests passed. | None. |
+| The Docker image runs the API on port 8000. | Built `task-tracker:dev`, ran `tt-dev`, and requested `/health`. | Verified: HTTP 200. | None. |
+| The Docker container runs without root privileges. | `docker exec tt-dev whoami` | Verified: returned `app`. | None. |

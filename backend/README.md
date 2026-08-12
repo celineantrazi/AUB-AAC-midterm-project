@@ -1,3 +1,4 @@
+For final-project setup, CI, Docker, and submission evidence, see the repository-level `README.md`.
 # Task Tracker API — Module 1
 
 A learning-project REST API built with **Python**, **FastAPI**, and **Pydantic**.
@@ -50,7 +51,7 @@ Included:
 Not included:
 - Persistent JSON or database storage
 - Authentication or user accounts
-- Docker or cloud deployment
+- Cloud deployment
 - Notifications or real-time updates
 
 ## Task Storage
